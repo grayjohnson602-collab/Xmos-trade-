@@ -7,51 +7,150 @@
 <title>XMOS TRADE</title>
 <style>
 *{box-sizing:border-box}
-body{
-margin:0;
-font-family:Arial,sans-serif;
-background:#101827;
-color:white;
-text-align:center;
-}
-header{padding:25px}
-.logo{color:#36D399;font-size:32px;font-weight:bold}
-main{padding:45px 20px}
-h1{font-size:36px}
+body{margin:0;background:#101827;color:white;font-family:Arial,sans-serif}
+header{padding:20px;background:#172438;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:24px;font-weight:bold;color:#36D399}
+nav{display:flex;gap:10px;flex-wrap:wrap;padding:15px;justify-content:center}
+button{background:#36D399;color:#101827;border:0;padding:12px 18px;border-radius:8px;font-weight:bold;cursor:pointer}
+nav button{background:#24344a;color:white}
+nav button.active{background:#36D399;color:#101827}
+main{max-width:950px;margin:auto;padding:20px}
+h1{font-size:34px}
 p{color:#b8c2d1;line-height:1.6}
-button{
-background:#36D399;
-color:#101827;
-border:0;
-padding:15px 30px;
-border-radius:8px;
-font-size:16px;
-font-weight:bold;
-margin-top:20px;
-}
-.card{
-background:#1c293b;
-margin:25px auto;
-padding:25px;
-border-radius:12px;
-max-width:400px;
-}
-footer{padding:25px;color:#8995a5}
+.card{background:#1b2a3d;padding:20px;border-radius:14px;margin:15px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}
+.price{font-size:23px;color:#36D399;font-weight:bold}
+section{display:none}
+section.active{display:block}
+input{padding:13px;width:100%;margin:8px 0;border-radius:8px;border:1px solid #526078;background:#101827;color:white}
+footer{text-align:center;padding:25px;color:#9aa8ba}
+.small{font-size:12px;color:#aab6c8}
 </style>
 </head>
 <body>
 <header>
 <div class="logo">XMOS TRADE</div>
+<div class="small">TRADE WITHOUT BORDERS</div>
 </header>
+
+<nav>
+<button class="active" onclick="show('home',this)">Home</button>
+<button onclick="show('crypto',this)">Crypto</button>
+<button onclick="show('forex',this)">Forex</button>
+<button onclick="show('demo',this)">Demo Trading</button>
+<button onclick="show('account',this)">Account</button>
+</nav>
+
 <main>
+<section id="home" class="active">
 <h1>Trade Crypto. Go Global.</h1>
-<p>Welcome to XMOS TRADE, your future destination for digital asset trading.</p>
+<p>Welcome to XMOS TRADE — your future destination for cryptocurrency and forex trading.</p>
 <div class="card">
-<h2>Start Your Crypto Journey</h2>
-<p>Explore a new way to access the cryptocurrency market.</p>
-<button onclick="alert('XMOS TRADE is coming soon!')">Get Started</button>
+<h2>One platform. Two markets.</h2>
+<p>Explore cryptocurrency and forex markets in one place.</p>
+<button onclick="show('crypto')">Explore Markets</button>
 </div>
+<div class="grid">
+<div class="card"><h3>Crypto</h3><p>Digital assets and trading tools.</p></div>
+<div class="card"><h3>Forex</h3><p>Currency markets and analysis.</p></div>
+<div class="card"><h3>Demo</h3><p>Practise with virtual funds.</p></div>
+</div>
+</section>
+
+<section id="crypto">
+<h1>Crypto Market</h1>
+<p>Sample prices for demonstration only.</p>
+<div class="grid">
+<div class="card"><h3>Bitcoin</h3><div class="price">$90,000</div><p>BTC / USD</p></div>
+<div class="card"><h3>Ethereum</h3><div class="price">$3,000</div><p>ETH / USD</p></div>
+<div class="card"><h3>Solana</h3><div class="price">$140</div><p>SOL / USD</p></div>
+</div>
+</section>
+
+<section id="forex">
+<h1>Forex Market</h1>
+<p>Sample currency prices for demonstration only.</p>
+<div class="grid">
+<div class="card"><h3>EUR / USD</h3><div class="price">1.1000</div></div>
+<div class="card"><h3>GBP / USD</h3><div class="price">1.2700</div></div>
+<div class="card"><h3>USD / JPY</h3><div class="price">150.00</div></div>
+</div>
+</section>
+
+<section id="demo">
+<h1>Demo Trading</h1>
+<p>Practise trading with virtual money. No real funds are involved.</p>
+<div class="card">
+<h3>Virtual Balance</h3>
+<div class="price" id="balance">$10,000.00</div>
+<p id="message">Your demo account is ready.</p>
+<label>Select market</label>
+<select id="market">
+<option>BTC/USD</option>
+<option>ETH/USD</option>
+<option>EUR/USD</option>
+<option>GBP/USD</option>
+</select>
+<p>Order amount (virtual USD)</p>
+<input id="amount" type="number" value="100" min="1">
+<button onclick="trade('buy')">Demo Buy</button>
+<button onclick="trade('sell')">Demo Sell</button>
+</div>
+<div class="card">
+<h3>Demo Trade History</h3>
+<div id="history">No trades yet.</div>
+</div>
+</section>
+
+<section id="account">
+<h1>My Account</h1>
+<div class="card">
+<h3>Welcome to XMOS TRADE</h3>
+<p>This is a demonstration account interface.</p>
+<input type="email" placeholder="Email address">
+<input type="password" placeholder="Password">
+<button onclick="document.getElementById('loginmsg').textContent='Demo preview only. Account login is not connected yet.'">Preview Login</button>
+<p id="loginmsg"></p>
+</div>
+</section>
 </main>
-<footer>© 2026 XMOS TRADE. All rights reserved.</footer>
+
+<footer>
+<p>XMOS TRADE © 2026</p>
+<p>Crypto • Forex • Trading Technology</p>
+<p class="small">Demo interface only. Prices are illustrative, not live market data. No real-money trading or deposits are enabled.</p>
+</footer>
+
+<script>
+function show(id,btn){
+document.querySelectorAll('main section').forEach(s=>s.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+if(btn)btn.classList.add('active');
+}
+let balance=10000;
+function trade(type){
+let amount=Number(document.getElementById('amount').value);
+let market=document.getElementById('market').value;
+let message=document.getElementById('message');
+if(!Number.isFinite(amount)||amount<=0){
+message.textContent='Enter a valid amount.';
+return;
+}
+if(type==='buy'&&amount>balance){
+message.textContent='Insufficient virtual balance.';
+return;
+}
+if(type==='buy')balance-=amount;
+else balance+=amount;
+document.getElementById('balance').textContent='$'+balance.toLocaleString('en-US',{minimumFractionDigits:2});
+message.textContent='Demo '+type+' order recorded for '+market+'.';
+let history=document.getElementById('history');
+if(history.textContent==='No trades yet.')history.textContent='';
+let item=document.createElement('p');
+item.textContent=type.toUpperCase()+' '+market+' — $'+amount.toFixed(2)+' (virtual)';
+history.prepend(item);
+}
+</script>
 </body>
 </html>
