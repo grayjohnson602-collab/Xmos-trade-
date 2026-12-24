@@ -107,8 +107,8 @@ footer{text-align:center;padding:25px;color:#9aa8ba}
 <div class="card">
 <h3>Welcome to XMOS TRADE</h3>
 <p>This is a demonstration account interface.</p>
-<input type="email" placeholder="Email address">
-<input type="password" placeholder="Password">
+<input type="email" placeholder="Email address" id="email">
+<input type="password" placeholder="Password" id="password">
 <button onclick="document.getElementById('loginmsg').textContent='Demo preview only. Account login is not connected yet.'">Preview Login</button>
 <p id="loginmsg"></p>
 </div>
@@ -120,7 +120,7 @@ footer{text-align:center;padding:25px;color:#9aa8ba}
 <p>Crypto • Forex • Trading Technology</p>
 <p class="small">Demo interface only. Prices are illustrative, not live market data. No real-money trading or deposits are enabled.</p>
 </footer>
-
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 function show(id,btn){
 document.querySelectorAll('main section').forEach(s=>s.classList.remove('active'));
