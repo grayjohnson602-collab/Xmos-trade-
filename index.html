@@ -109,7 +109,7 @@ footer{text-align:center;padding:25px;color:#9aa8ba}
 <p>This is a demonstration account interface.</p>
 <input type="email" placeholder="Email address" id="email">
 <input type="password" placeholder="Password" id="password">
-<button onclick="document.getElementById('loginmsg').textContent='Demo preview only. Account login is not connected yet.'">Preview Login</button>
+<button type="button" onclick="signIn()">Sign In</button>
 <p id="loginmsg"></p>
 </div>
 </section>
@@ -122,7 +122,11 @@ footer{text-align:center;padding:25px;color:#9aa8ba}
 </footer>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-function show(id,btn){
+const supabaseClient = window.supabase.createClient(
+  'https://pdzwhwmutxkgsghqkadu.supabase.co',
+  'sb_publishable_tqwI3gMx5PiZl-VvTsqriA_loBTT2fO'
+);
+  function show(id,btn){
 document.querySelectorAll('main section').forEach(s=>s.classList.remove('active'));
 document.getElementById(id).classList.add('active');
 document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
@@ -151,6 +155,30 @@ let item=document.createElement('p');
 item.textContent=type.toUpperCase()+' '+market+' — $'+amount.toFixed(2)+' (virtual)';
 history.prepend(item);
 }
+  async function signIn() {
+  const email = document.getElementById('email').value.trim();
+  const password = document.getElementById('password').value;
+  const message = document.getElementById('loginmsg');
+
+  if (!email || !password) {
+    message.textContent = 'Enter your email and password.';
+    return;
+  }
+
+  message.textContent = 'Signing in...';
+
+  const { data, error } = await supabaseClient.auth.signInWithPassword({
+    email: email,
+    password: password
+  });
+
+  if (error) {
+    message.textContent = error.message;
+    return;
+  }
+
+  message.textContent = 'Login successful!';
+  }
 </script>
 </body>
 </html>
