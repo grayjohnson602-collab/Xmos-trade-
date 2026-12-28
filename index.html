@@ -109,7 +109,9 @@ footer{text-align:center;padding:25px;color:#9aa8ba}
 <p>This is a demonstration account interface.</p>
 <input type="email" placeholder="Email address" id="email">
 <input type="password" placeholder="Password" id="password">
+<input type="password" placeholder="Confirm password" id="confirmPassword">
 <button type="button" onclick="signIn()">Sign In</button>
+<button type="button" onclick="signUp()">Create Account</button>
 <p id="loginmsg"></p>
 </div>
 </section>
@@ -178,6 +180,36 @@ history.prepend(item);
   }
 
   message.textContent = 'Login successful!';
+  }
+  async function signUp() {
+  const email = document.getElementById('email').value.trim();
+  const password = document.getElementById('password').value;
+  const confirmPassword = document.getElementById('confirmPassword').value;
+  const message = document.getElementById('loginmsg');
+
+  if (!email || !password || !confirmPassword) {
+    message.textContent = 'Please complete all fields.';
+    return;
+  }
+
+  if (password !== confirmPassword) {
+    message.textContent = 'Passwords do not match.';
+    return;
+  }
+
+  message.textContent = 'Creating account...';
+
+  const { error } = await supabaseClient.auth.signUp({
+    email: email,
+    password: password
+  });
+
+  if (error) {
+    message.textContent = error.message;
+    return;
+  }
+
+  message.textContent = 'Account created. Check your email to confirm your account.';
   }
 </script>
 </body>
