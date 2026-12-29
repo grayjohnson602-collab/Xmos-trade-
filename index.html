@@ -113,6 +113,7 @@ footer{text-align:center;padding:25px;color:#9aa8ba}
 <button type="button" onclick="signIn()">Sign In</button>
 <button type="button" onclick="signUp()">Create Account</button>
 <p id="loginmsg"></p>
+<button type="button" onclick="logOut()">Logout</button>
 </div>
 </section>
 </main>
@@ -211,6 +212,17 @@ history.prepend(item);
 
   message.textContent = 'Account created. Check your email to confirm your account.';
   }
+    async function logOut() {
+  const { error } = await supabaseClient.auth.signOut();
+  const message = document.getElementById('loginmsg');
+
+  if (error) {
+    message.textContent = error.message;
+    return;
+  }
+
+  message.textContent = 'You have logged out successfully.';
+ }
 </script>
 </body>
 </html>
