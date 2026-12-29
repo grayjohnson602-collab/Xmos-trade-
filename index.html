@@ -179,7 +179,7 @@ history.prepend(item);
     return;
   }
 
-  message.textContent = 'Login successful!';
+  message.textContent = 'Login successful! Welcome ' + data.user.email;
   }
   async function signUp() {
   const email = document.getElementById('email').value.trim();
