@@ -156,7 +156,8 @@ let history=document.getElementById('history');
 if(history.textContent==='No trades yet.')history.textContent='';
 let item=document.createElement('p');
 item.textContent=type.toUpperCase()+' '+market+' — $'+amount.toFixed(2)+' (virtual)';
-history.prepend(item);
+history.textContent = '';
+  history.prepend(item);
 }
   async function signIn() {
   const email = document.getElementById('email').value.trim();
